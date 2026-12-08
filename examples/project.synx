@@ -1,0 +1,55 @@
+!active
+
+# project.synx — example
+#
+# Run `synx-config emit -f project.synx` to generate every native config file
+# below into your project root. Run `synx-config check` in CI to detect drift.
+
+prettier
+  semi false
+  singleQuote true
+  printWidth 100
+  trailingComma all
+  arrowParens always
+
+tsconfig
+  compilerOptions
+    target ES2022
+    module NodeNext
+    moduleResolution NodeNext
+    strict true
+    esModuleInterop true
+    skipLibCheck true
+    declaration true
+    outDir dist
+    rootDir src
+  include [src]
+  exclude [node_modules, dist]
+
+package
+  name my-app
+  version 0.1.0
+  type module
+  main ./dist/index.js
+  scripts
+    build tsc
+    test vitest run
+    lint prettier --check .
+
+cargo
+  package
+    name my-app
+    version 0.1.0
+    edition "2021"
+  dependencies
+    serde "1"
+    tokio "1"
+
+pyproject
+  project
+    name my-app
+    version 0.1.0
+    requires-python ">=3.11"
+  build-system
+    requires [hatchling]
+    build-backend hatchling.build

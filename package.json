@@ -1,0 +1,62 @@
+{
+  "name": "synx-config",
+  "version": "0.1.0",
+  "description": "One project.synx, every config file. Drop-in meta-config for prettier, eslint, tsconfig, pyproject, Cargo, and more.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "synx-config": "./bin/synx-config.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepare": "tsc"
+  },
+  "keywords": [
+    "synx",
+    "config",
+    "meta-config",
+    "prettier",
+    "eslint",
+    "tsconfig",
+    "pyproject",
+    "cargo",
+    "monorepo"
+  ],
+  "author": "APERTURESyndicate <support@aperturesyndicate.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@aperturesyndicate/synx-format": "^3.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaiserrberg/synx-config.git"
+  },
+  "homepage": "https://github.com/kaiserrberg/synx-config#readme",
+  "bugs": {
+    "url": "https://github.com/kaiserrberg/synx-config/issues"
+  }
+}
